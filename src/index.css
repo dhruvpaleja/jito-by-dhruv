@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Jito's own type, as jito.network serves it: Aeonik for everything, Aeonik Mono for labels.
+   jito.network refuses hotlinks from other sites, so the copy taken from it is served first. */
+@font-face { font-family: "Aeonik"; src: url("/jito-by-dhruv/Aeonik-Medium.woff2") format("woff2"), url("https://www.jito.network/fonts/Aeonik-Medium.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "AeonikMono"; src: url("/jito-by-dhruv/AeonikMono-Regular.woff2") format("woff2"), url("https://www.jito.network/fonts/AeonikMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* tokens read off jito.network: cream #e6e4dc page, paper #f2f1ee, ink #222 type, char #101010 dark bands, stone #a7a79f */
+@theme {
+  --color-cream: #e6e4dc;
+  --color-paper: #f2f1ee;
+  --color-ink: #1c1c1c;
+  --color-char: #101010;
+  --color-coal: #1a1a1a;
+  --color-stone: #a7a79f;
+  --color-mute: #6f6e68;
+  --font-sans: "Aeonik", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "AeonikMono", ui-monospace, monospace;
+}
+
+html { background: var(--color-cream); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); font-weight: 500; color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; font-synthesis: none; }
+@layer base { h1, h2, h3 { text-wrap: balance; } }
+p { text-wrap: pretty; }
+.tnum { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
+::selection { background: var(--color-ink); color: var(--color-paper); }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
+.dark :focus-visible { outline-color: var(--color-paper); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.phone { border-radius: 34px; box-shadow: 0 0 0 8px #101010, 0 0 0 9px #3a3a38, 0 50px 110px -40px rgba(16, 16, 16, .55); }
+.hline { border-color: rgba(28, 28, 28, .18); }
+.dline { border-color: rgba(242, 241, 238, .14); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
